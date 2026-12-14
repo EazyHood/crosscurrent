@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <meta name="theme-color" content="#f8f6ee">
+ <meta name="referrer" content="no-referrer">
+ <meta name="color-scheme" content="light">
+ <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src https://api.coingecko.com https://api.geckoterminal.com; font-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+ <title>Crosscurrent · The Solana breadth report</title>
+ <meta name="description" content="Count the assets that switch direction when priced in SOL, and check the Solana pools behind the count. An independent market reporting tool.">
+ <meta property="og:title" content="Crosscurrent · The Solana breadth report">
+ <meta property="og:description" content="What changes when you measure the same market in SOL?">
+ <meta property="og:image" content="https://eazyhood.github.io/crosscurrent/cover.png">
+ <meta property="og:type" content="website">
+ <link rel="icon" type="image/svg+xml" href="./mark.svg">
+ <link rel="preload" href="./fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+ <link rel="preload" href="./fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+ <link rel="stylesheet" href="./style.css">
+ <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+ <svg aria-hidden="true" class="definitions" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="out" viewBox="0 0 20 20"><path d="M4 16 16 4 M5 4h11v11"/></symbol>
+  <symbol id="down" viewBox="0 0 20 20"><path d="M10 2v13m-6-6 6 6 6-6M3 18h14"/></symbol>
+  <symbol id="next" viewBox="0 0 20 20"><path d="M2 10h16m-7-7 7 7-7 7"/></symbol>
+  <symbol id="copy" viewBox="0 0 20 20"><rect x="7" y="6" width="10" height="12" rx="1"/><path d="M3 14V2h10"/></symbol>
+  <symbol id="sync" viewBox="0 0 20 20"><path d="M17 8a7 7 0 1 0 0 4M17 2v6h-6"/></symbol>
+  <symbol id="x" viewBox="0 0 20 20"><path d="M3 3l14 14M3 17 17 3"/></symbol>
+ </svg>
+ <a class="skip" href="#main">Skip to report</a>
+ <header class="wrap mast">
+  <a class="brand" aria-label="Crosscurrent, home" href="./"><img src="mark.svg" alt="" width="42" height="37">Crosscurrent</a>
+  <nav aria-label="Primary">
+    <button type="button" class="link" id="method-open">Method</button>
+    <a href="https://github.com/EazyHood/crosscurrent" target="_blank" rel="noopener">Source <svg class="icon"><use href="#out"/></svg></a>
+  </nav>
+ </header>
+ <main class="wrap" id="main">
+  <section id="intro" aria-labelledby="intro-title">
+   <div class="opening">
+    <div class="deck">
+     <p class="kicker"><span class="flag"></span>Solana breadth report</p>
+     <h1 id="intro-title">Down in dollars.<br><em>Up in SOL?</em></h1>
+     <p class="lead">See which assets change direction when you switch currencies. Then check the Solana pools behind the numbers.</p>
+     <button id="begin" type="button" class="solid">Agree &amp; load report <svg class="icon"><use href="#next"/></svg></button>
+     <p class="consent">By continuing you agree to the <a href="terms.html" target="_blank" rel="noopener">terms</a> and acknowledge the <a href="terms.html#privacy" target="_blank" rel="noopener">privacy notice</a>. Your browser contacts the data providers directly.</p>
+     <noscript>Enable JavaScript to run the calculations in this browser.</noscript>
+    </div>
+    <figure class="sail">
+     <img src="./horizon.svg" alt="A sailboat crossing currents below a red sun" width="740" height="530">
+     <figcaption><span>Field guide &nbsp; / &nbsp; Solana</span><span>USD ⇄ SOL</span></figcaption>
+    </figure>
+   </div>
+   <div class="request" id="alert" role="status" aria-live="polite" hidden></div>
+   <div class="credit introcredit">
+    <a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener">Powered by Coingecko API</a>
+    <a href="https://www.geckoterminal.com" target="_blank" rel="noopener">On-chain data provided by GeckoTerminal</a>
+   </div>
+   <section class="example" aria-labelledby="example-title">
+    <div>
+     <p class="kicker">Try the maths · hypothetical</p>
+     <h2 id="example-title">Change the unit, <em>keep the price.</em></h2>
+     <p>If an asset loses 2% in dollars while SOL loses 5%, the asset buys more SOL than it did before. Move the benchmark to find the tipping point.</p>
+    </div>
+    <div class="calc">
+     <div><span>Asset in USD</span><strong>−2.00%</strong></div>
+     <div><label for="benchmark">SOL in USD</label><strong id="solExample">−5.00%</strong></div>
+     <div><span>Asset in SOL</span><strong id="relExample">+3.16%</strong></div>
+     <input id="benchmark" aria-describedby="math" type="range" min="-15" max="15" step=".25" value="-5">
+     <span class="math" id="math">0.98 ÷ 0.95 − 1 = +3.16%</span>
+    </div>
+   </section>
+  </section>
+  <section id="live" hidden>
+   <div class="edition">
+    <p id="dated" class="kicker"></p>
+    <button id="refresh" class="link with-icon" type="button"><svg class="icon"><use href="#sync"/></svg><span>Refresh</span></button>
+   </div>
+   <div class="tools">
+    <div class="tabs" role="group" aria-label="Period for market returns">
+     <button data-time="24h" type="button" aria-pressed="false">24 hours</button>
+     <button data-time="7d" type="button" aria-pressed="true">7 days</button>
+    </div>
+    <label for="level" class="level">Pool screen
+     <select id="level"><option value="all">All assets</option><option value="active">Active pools</option><option value="deep">Deep pools</option></select>
+    </label>
+    <label class="hide-stable"><input type="checkbox" id="stable"> Hide listed stablecoins</label>
+   </div>
+   <p id="condition" class="small-detail"></p>
+   <div class="request" id="live-status" role="status" aria-live="polite" hidden></div>
+   <section class="story" aria-labelledby="headline">
+    <div class="story-text">
+     <h1 tabindex="-1" id="headline" aria-live="polite"></h1>
+     <p id="lede"></p>
+     <div class="share">
+      <button class="solid" type="button" id="export"><svg class="icon"><use href="#down"/></svg>Save chart</button>
+      <button class="outline" type="button" id="copy-result"><svg class="icon"><use href="#copy"/></svg>Copy finding</button>
+     </div>
+     <span id="save-msg" role="status" class="note"></span>
+    </div>
+    <figure class="chart" aria-labelledby="ribbon-title">
+     <div class="figure-crown"><h2 id="ribbon-title">The currency crossing</h2><button type="button" id="key" class="link">How to read</button></div>
+     <div id="diagram"></div>
+     <div class="guide"><span class="swap">Switched</span><span class="kept">Same side</span><span class="quiet">Near flat</span></div>
+     <figcaption id="cursor">Each line represents one asset.</figcaption>
+    </figure>
+   </section>
+   <div class="credit">
+    <a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener">Powered by Coingecko API</a>
+    <a href="https://www.geckoterminal.com" target="_blank" rel="noopener">On-chain data provided by GeckoTerminal</a>
+   </div>
+   <section class="bridge" id="bridge" aria-labelledby="bridge-title">
+    <div>
+     <p class="kicker">Follow the count</p>
+     <h2 id="bridge-title">Where did the gap come from?</h2>
+     <p class="small-detail" id="bridge-explain"></p>
+    </div>
+    <div>
+     <div id="bridge-sum" role="group" aria-label="Breakdown of rising asset counts"></div>
+     <p class="small-detail bridge-tip">Choose an underlined figure to see those assets in the ledger.</p>
+    </div>
+   </section>
+   <section class="sensitivity" aria-labelledby="pool-title">
+    <div>
+     <p class="kicker">The pool check</p>
+     <h2 id="pool-title">Does the story <em>hold&nbsp;up?</em></h2>
+     <p id="pool-note"></p>
+     <button class="link" type="button" id="see-method">Inspect the method <svg class="icon"><use href="#next"/></svg></button>
+    </div>
+    <div class="pool-chart">
+     <div class="band-head"><span>Pool screen</span><span>Share that switched</span></div>
+     <div id="levels"></div>
+     <p id="bounds" class="small-detail"></p>
+     <div class="credit credit-small"><a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener">Powered by Coingecko API</a><a href="https://www.geckoterminal.com" target="_blank" rel="noopener">On-chain data provided by GeckoTerminal</a></div>
+    </div>
+   </section>
+   <section id="ledger" aria-labelledby="ledger-title">
+    <div class="ledger-head">
+     <div><p class="kicker">Check the arithmetic</p><h2 id="ledger-title">Asset ledger</h2></div>
+     <div class="ledger-tools"><label><input type="checkbox" id="only"> Switches only</label><input type="search" id="search" placeholder="Find an asset" aria-label="Search by asset name, ticker, coin ID or mint" maxlength="80"></div>
+    </div>
+    <div class="subset" id="subset" hidden><span id="subset-label"></span><button class="link" id="remove-subset" type="button">Show all assets</button></div>
+    <div class="receipt-line"><span id="results" role="status"></span><button class="link" id="reset-ledger" type="button">Clear search &amp; filters</button></div>
+    <div class="table-wrap">
+     <table>
+      <caption class="sr-only">Asset returns in USD and SOL with Solana pool observations. Select an asset for the calculation and links.</caption>
+      <thead><tr>
+       <th scope="col"><button type="button" data-sort="symbol">Asset</button></th>
+       <th scope="col"><button type="button" data-sort="u">USD</button></th>
+       <th scope="col"><button type="button" data-sort="s">SOL</button></th>
+       <th scope="col" class="hide-sm">Direction</th>
+       <th scope="col" class="hide-md"><button type="button" data-sort="reserve">Pool reserve</button></th>
+       <th scope="col" class="hide-md"><button type="button" data-sort="volume">24h volume</button></th>
+      </tr></thead>
+      <tbody id="lines"></tbody>
+     </table>
+    </div>
+    <p id="ledger-help" class="small-detail">Choose a name to check the mint, linked pool and calculation. The search changes this table only.</p>
+    <div class="credit"><a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener">Powered by Coingecko API</a><a href="https://www.geckoterminal.com" target="_blank" rel="noopener">On-chain data provided by GeckoTerminal</a></div>
+   </section>
+   <details id="audit">
+    <summary>Where did the other assets go?</summary>
+    <div id="audit-content"></div>
+   </details>
+   <p class="notice">These are indicative changes in global market quotes and separate Solana pool observations. Crypto markets can move sharply. Reserve and volume are limited evidence of activity. They cannot establish the price or size of an executable trade. For reporting only.</p>
+  </section>
+ </main>
+ <footer class="wrap">
+  <span>Crosscurrent <i>by</i> EazyHood</span>
+  <a href="terms.html" target="_blank" rel="noopener">Terms &amp; privacy</a>
+  <span>Independent reporting tool</span>
+ </footer>
+ <dialog id="method" aria-labelledby="method-title">
+  <div class="dialog-top"><span class="kicker">Crosscurrent / Method</span><button type="button" class="close" aria-label="Close method"><svg class="icon"><use href="#x"/></svg></button></div>
+  <h2 id="method-title">Reading the current</h2>
+  <p>Follow each strand from a dollar return on the left to the same asset in SOL on the right. Every asset gets one strand. The vertical groups represent direction. Their height is fixed. Read the printed counts for the number of assets. A strand's height within a group follows the original return rank, with ties broken by ID.</p>
+  <h3>What counts as a switch?</h3>
+  <p>A return above +0.10% on one side and below −0.10% on the other. Values on the boundary count as near flat. An orange strand changes sign, teal strands hold their side, and dotted strands touch the neutral band. The denominator includes all three categories.</p>
+  <p class="formula">Asset in SOL = (1 + asset return in USD) ÷ (1 + SOL return in USD) − 1</p>
+  <p>Use fractions in the formula. One common positive divisor preserves ranking. More assets can be up in SOL even though their order stays the same. Rounding happens only after classification.</p>
+  <h3>Who gets a strand?</h3>
+  <p>The first 100 market-cap ordered entries returned for Coingecko’s Solana ecosystem. We match IDs to the Solana mint directory, drop SOL and wrapped SOL, and reject ambiguous, invalid or missing matches. This includes multichain assets. The quoted USD return can include activity outside Solana.</p>
+  <p>Both returns come from one market response for the same window. We allow at most three minutes of difference in update times versus SOL. The exact underlying trades may be further apart. Quotes older than twenty minutes at retrieval or missing a required change are ineligible. These measures are estimates.</p>
+  <h3>How do filters change the story?</h3>
+  <p>Hide listed stablecoins subtracts the intersection with the first 250 entries in Coingecko’s stablecoins category by market cap. The list may omit other stable or yield-bearing assets.</p>
+  <p>GeckoTerminal’s first linked pool must identify the exact mint on either side. The active screen requires at least $100,000 reserve and $50,000 of volume over 24 hours. Deep requires $1 million and $250,000 respectively. These are editorial thresholds. The reserve is a snapshot and volume always spans 24 hours, including for the seven-day report.</p>
+  <p>The same pool can serve two assets. We count distinct mints and never add up pool amounts. An unknown pool stays in All assets and is excluded from the screened counts. When a screen is selected, the possible range assigns every unknown non-switch to the passing set for the lower end, and only unknown switches for the upper end. This range describes missing observations. It carries no probability estimate.</p>
+  <h3>Sources</h3>
+  <p><a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener">Powered by Coingecko API</a> · <a href="https://www.geckoterminal.com" target="_blank" rel="noopener">On-chain data provided by GeckoTerminal</a></p>
+  <p><a href="https://docs.coingecko.com/reference/coins-markets" target="_blank" rel="noopener">Market changes</a> · <a href="https://docs.coingecko.com/reference/coins-list" target="_blank" rel="noopener">Mint directory</a> · <a href="https://docs.coingecko.com/reference/tokens-data-contract-addresses" target="_blank" rel="noopener">Token relationships</a></p>
+ </dialog>
+ <dialog id="trace" aria-labelledby="trace-title">
+   <div class="dialog-top"><span class="kicker">Calculation slip</span><button type="button" class="close" aria-label="Close calculation"><svg class="icon"><use href="#x"/></svg></button></div>
+   <div id="receipt"></div>
+   <div class="credit credit-small"><a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener">Powered by Coingecko API</a><a href="https://www.geckoterminal.com" target="_blank" rel="noopener">On-chain data provided by GeckoTerminal</a></div>
+ </dialog>
+</body>
+</html>

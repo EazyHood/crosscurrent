@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 740 530" fill="none" role="img" aria-labelledby="title">
+<title id="title">Small sailing boat in two crossing currents, under a vermilion sun</title>
+<defs>
+ <clipPath id="frame"><path d="M0 0H740V530H0Z"/></clipPath>
+ <clipPath id="sun"><circle cx="456" cy="189" r="125"/></clipPath>
+ <pattern id="rays" width="2" height="8" patternUnits="userSpaceOnUse"><path d="M0 1H2" stroke="#f7f5e9" stroke-width="1.6"/></pattern>
+ <pattern id="grain" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M8 3h1M0 13h1m11 8h1m8-10h1m6 8h1m-24 7h1m17 5h1m-10-14h.6" opacity=".45" stroke="#f7f5e9" stroke-width="1.1"/></pattern>
+ <g id="bird" stroke="#113944" stroke-width="2.4" stroke-linecap="round"><path d="M-18 0q13-2 18 7Q6-3 19-4"/></g>
+ <path id="swell" d="M-40 8C100 -71 212 -46 319 4S555 99 795 -1"/>
+ <path id="fall" d="M-35 1C94 36 223 100 361 28S647-44 778 21"/>
+ <path id="drift" d="M-60 9C77 77 150 99 300 40S573-37 779 23"/>
+</defs>
+<g clip-path="url(#frame)">
+ <path d="M0 0H740V530H0Z" fill="#e2ecd9"/>
+ <g fill="#135e68" opacity=".31">
+  <path d="M173 77h3v3h-3zm-8 9h18v1h-18zm9-9h1v18h-1zM649 43h2v23h-2zM639 54h22v1h-22z"/>
+  <path d="M45 102h49l15 3H45zm475-56h72l-4 2h-68zM140 124h105l-41 3h-64zM593 170h113l-65 3h-48z"/>
+ </g>
+ <circle cx="456" cy="189" r="125" fill="#e95432"/>
+ <g clip-path="url(#sun)"><path d="M288 153H600V351H288Z" fill="url(#rays)"/><path d="M288 55H600V325H288Z" fill="url(#grain)"/></g>
+ <g fill="#e2ecd9"><path d="M300 140H495l-58 4H300zm-36 37h142l-25 3H264zm230-57h124l-16 5H460zm26 84h73l-17 4h-68z"/></g>
+ <use href="#bird" xlink:href="#bird" x="250" y="93"/><use href="#bird" xlink:href="#bird" transform="translate(283 74) scale(.63)"/><use href="#bird" xlink:href="#bird" transform="translate(295 107) scale(.48)"/>
+ <path d="M0 247l44-9 43 6 31-7 63 14 62 3 113 2-356 18V247ZM740 185l-35 4-17 34-19 4-5 11-28 1-6 6-18 2-34 14H740" fill="#84b9a9"/>
+ <path d="M0 254h740v276H0Z" fill="#a0ccba"/>
+ <path d="M0 254h740m-445 10h284m-189 11h294M76 266h124m182 18h134m-55 9h155" stroke="#f6f3e5" stroke-width="2"/>
+ <path d="M437 261l124-2-116 2m-38 8h103l-69 2m-27 8h124l-31 2m-77 7h61l-13 2" stroke="#e95432" stroke-width="3"/>
+ <g stroke="#187986" stroke-width="2.4">
+   <use href="#swell" xlink:href="#swell" y="300"/><use href="#swell" xlink:href="#swell" y="307"/><use href="#swell" xlink:href="#swell" y="314"/><use href="#swell" xlink:href="#swell" y="321"/><use href="#swell" xlink:href="#swell" y="328"/><use href="#swell" xlink:href="#swell" y="335"/><use href="#swell" xlink:href="#swell" y="342"/><use href="#swell" xlink:href="#swell" y="349"/><use href="#swell" xlink:href="#swell" y="356"/><use href="#swell" xlink:href="#swell" y="363"/><use href="#swell" xlink:href="#swell" y="370"/>
+ </g>
+ <path d="M180 307Q208 267 253 158L253 301Z" fill="#fbf9ed"/>
+ <path d="M263 180Q300 222 333 295L263 301Z" fill="#e25530"/>
+ <path d="M258 150V320m-92-2l92-163 88 156" stroke="#113944" stroke-width="2.4"/>
+ <path d="M249 175l-50 128 50-4z" fill="#fcfaeb"/>
+ <path d="M196 279l42-98-29 83-15 16zm65-118v-20l-46 8z" fill="#113944"/>
+ <path d="M150 310l206-4-18 24-154 8z" fill="#103745"/>
+ <path d="M178 316l157-3-4 3-147 3z" fill="#e2ecd9"/>
+ <path d="M240 309l8-9h42l11 8" fill="#103745"/>
+ <path d="M-35 326C94 361 223 425 361 353S647 281 778 346V540H-35Z" fill="#166d73"/>
+ <g stroke="#d3e6ca" stroke-width="2.4">
+   <use href="#fall" xlink:href="#fall" y="325"/><use href="#fall" xlink:href="#fall" y="334"/><use href="#fall" xlink:href="#fall" y="343"/><use href="#fall" xlink:href="#fall" y="352"/><use href="#fall" xlink:href="#fall" y="361"/><use href="#fall" xlink:href="#fall" y="370"/><use href="#fall" xlink:href="#fall" y="379"/><use href="#fall" xlink:href="#fall" y="388"/><use href="#fall" xlink:href="#fall" y="397"/><use href="#fall" xlink:href="#fall" y="406"/><use href="#fall" xlink:href="#fall" y="415"/>
+ </g>
+ <path d="M-50 378C99 285 208 316 353 389S624 488 795 376V560H-50Z" fill="#103945"/>
+ <g stroke="#80b8aa" stroke-width="3">
+  <use href="#swell" xlink:href="#swell" y="382"/><use href="#swell" xlink:href="#swell" y="393"/><use href="#swell" xlink:href="#swell" y="404"/><use href="#swell" xlink:href="#swell" y="415"/><use href="#swell" xlink:href="#swell" y="426"/><use href="#swell" xlink:href="#swell" y="437"/><use href="#swell" xlink:href="#swell" y="448"/><use href="#swell" xlink:href="#swell" y="459"/><use href="#swell" xlink:href="#swell" y="470"/><use href="#swell" xlink:href="#swell" y="481"/><use href="#swell" xlink:href="#swell" y="492"/><use href="#swell" xlink:href="#swell" y="503"/><use href="#swell" xlink:href="#swell" y="514"/><use href="#swell" xlink:href="#swell" y="525"/>
+ </g>
+ <path d="M-60 438C77 506 150 528 300 469S573 392 779 452V558H-60Z" fill="#e56039"/>
+ <g stroke="#143b45" stroke-width="4"><use href="#drift" xlink:href="#drift" y="429"/><use href="#drift" xlink:href="#drift" y="440"/><use href="#drift" xlink:href="#drift" y="451"/><use href="#drift" xlink:href="#drift" y="462"/><use href="#drift" xlink:href="#drift" y="473"/><use href="#drift" xlink:href="#drift" y="484"/><use href="#drift" xlink:href="#drift" y="495"/><use href="#drift" xlink:href="#drift" y="506"/><use href="#drift" xlink:href="#drift" y="517"/><use href="#drift" xlink:href="#drift" y="528"/></g>
+ <path d="M0 0H740V530H0Z" fill="url(#grain)"/>
+</g>
+</svg>

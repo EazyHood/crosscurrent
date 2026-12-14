@@ -1,0 +1,16 @@
+{
+  "name": "crosscurrent-solana",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Trace Solana market breadth in two units, then check the pools.",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node serve.mjs",
+    "test": "node --test tests/core.test.mjs tests/layout.test.mjs",
+    "check:live": "node tests/live.mjs"
+  },
+  "license": "MIT"
+}
